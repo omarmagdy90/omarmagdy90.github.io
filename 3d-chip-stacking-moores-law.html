@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عودة قانون مور؟ شريحة سيليكون ثلاثية الأبعاد جديدة من جامعة إلينوي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0d;
+    --bg-elevated:#111317;
+    --bg-card:#15171c;
+    --border:#23262d;
+    --text-primary:#eef0f3;
+    --text-secondary:#9aa1ad;
+    --text-muted:#5e6573;
+    --accent:#ff5a3c;        /* red/orange accent — مقالات/معرفة */
+    --accent-dim:#3a201a;
+    --accent-glow: rgba(255,90,60,0.12);
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text-primary);
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    line-height:1.85;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent); color:#0a0b0d;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--border);
+    padding:18px 6vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(10,11,13,0.85);
+    backdrop-filter:blur(10px);
+    position:sticky; top:0; z-index:50;
+  }
+  .brand{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.12em;
+    color:var(--text-secondary);
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+  .tag-pill{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    border:1px solid var(--accent-dim);
+    background:var(--accent-glow);
+    padding:4px 12px;
+    border-radius:100px;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 6vw 48px;
+    max-width:920px;
+    margin:0 auto;
+    border-bottom:1px solid var(--border);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent);}
+  h1{
+    font-size:clamp(28px, 4.2vw, 46px);
+    font-weight:700;
+    line-height:1.35;
+    letter-spacing:-0.01em;
+    margin-bottom:20px;
+  }
+  .dek{
+    font-size:18px;
+    color:var(--text-secondary);
+    font-weight:400;
+    max-width:75ch;
+    margin-bottom:32px;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:24px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-muted);
+  }
+  .meta-row span{display:flex; align-items:center; gap:7px;}
+  .meta-row b{color:var(--text-secondary); font-weight:500;}
+
+  /* ---------- layout ---------- */
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:48px 6vw 100px;
+  }
+  .lede{
+    font-size:20px;
+    color:var(--text-primary);
+    font-weight:400;
+    line-height:1.8;
+    padding-inline-start:20px;
+    border-inline-start:2px solid var(--accent);
+    margin-bottom:44px;
+  }
+  h2{
+    font-size:24px;
+    font-weight:600;
+    margin:52px 0 18px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h2 .num{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--accent);
+    font-weight:500;
+  }
+  p{
+    font-size:16.5px;
+    color:#cdd1d8;
+    margin-bottom:18px;
+    max-width:74ch;
+  }
+  strong{color:var(--text-primary); font-weight:600;}
+
+  .pull-quote{
+    margin:36px 0;
+    padding:26px 28px;
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:4px;
+    border-inline-start:3px solid var(--accent);
+    font-size:17px;
+    color:var(--text-primary);
+    line-height:1.75;
+    position:relative;
+  }
+  .pull-quote cite{
+    display:block;
+    margin-top:14px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-muted);
+    font-style:normal;
+  }
+
+  /* ---------- stat strip ---------- */
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:6px;
+    overflow:hidden;
+    margin:36px 0 44px;
+  }
+  .stat{
+    background:var(--bg-card);
+    padding:24px 20px;
+    text-align:center;
+  }
+  .stat .v{
+    font-family:var(--mono);
+    font-size:26px;
+    font-weight:600;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .stat .l{
+    font-size:13px;
+    color:var(--text-secondary);
+  }
+  @media(max-width:640px){
+    .stat-strip{grid-template-columns:1fr;}
+  }
+
+  /* ---------- comparison table ---------- */
+  .compare{
+    margin:36px 0;
+    border:1px solid var(--border);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .compare-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border-bottom:1px solid var(--border);
+  }
+  .compare-row:last-child{border-bottom:none;}
+  .compare-row.head{background:var(--bg-elevated);}
+  .compare-cell{
+    padding:16px 20px;
+    font-size:14.5px;
+    color:var(--text-secondary);
+  }
+  .compare-cell:first-child{border-inline-end:1px solid var(--border);}
+  .compare-row.head .compare-cell{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.05em;
+    color:var(--text-muted);
+  }
+  .compare-cell b{display:block; color:var(--text-primary); font-weight:600; margin-bottom:3px;}
+
+  /* ---------- glossary ---------- */
+  .glossary{
+    margin:44px 0;
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:8px 0;
+  }
+  .glossary-head{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    padding:14px 24px 10px;
+  }
+  .gterm{
+    padding:14px 24px;
+    border-top:1px solid var(--border);
+  }
+  .gterm b{
+    display:block;
+    font-size:15px;
+    color:var(--text-primary);
+    margin-bottom:4px;
+  }
+  .gterm span{
+    font-size:14px;
+    color:var(--text-secondary);
+  }
+
+  /* ---------- source box ---------- */
+  .source-box{
+    margin-top:56px;
+    padding:24px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:var(--bg-elevated);
+    font-size:13.5px;
+    color:var(--text-muted);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .source-box a{color:var(--accent); text-decoration:none;}
+  .source-box a:hover{text-decoration:underline;}
+  .source-box .label{font-family:var(--mono); font-size:11px; letter-spacing:0.08em; color:var(--text-secondary);}
+
+  footer{
+    border-top:1px solid var(--border);
+    padding:32px 6vw;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-muted);
+  }
+
+  @media(max-width:640px){
+    .hero{padding:44px 6vw 36px;}
+    .wrap{padding:36px 6vw 70px;}
+    .compare-row{grid-template-columns:1fr;}
+    .compare-cell:first-child{border-inline-end:none; border-bottom:1px solid var(--border);}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> AHW INSIGHTS</div>
+    <div class="tag-pill">SEMICONDUCTORS</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">اكتشاف علمي · أشباه الموصلات</div>
+    <h1>هل عاد قانون مور؟ شريحة سيليكون ثلاثية الأبعاد تكسر حاجز الحرارة</h1>
+    <p class="dek">فريق بحثي من جامعة إلينوي نجح في تصنيع شرائح سيليكون متراصة فوق بعضها بطريقة "أحادية الكتلة" (Monolithic 3D) لأول مرة بجودة تجارية — وده ممكن يفتح باب جديد لزيادة قوة المعالجات بعد ما وصلنا لحدود التصغير الفيزيائي.</p>
+    <div class="meta-row">
+      <span><b>المصدر:</b> University of Illinois Grainger College / Nature</span>
+      <span><b>تاريخ النشر الأصلي:</b> 30 مايو 2026</span>
+      <span><b>وقت القراءة:</b> ٤ دقائق</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <p class="lede">
+      لعقود طويلة، كانت صناعة المعالجات بتمشي على قاعدة واحدة بسيطة: صغّر الترانزستور، وحُط أكبر عدد ممكن منه على نفس المساحة. القاعدة دي هي اللي طلعتلنا "قانون مور" الشهير. لكن المشكلة إننا وصلنا لمرحلة الترانزستورات بقت قريبة جداً من الحجم الذري، وبدأت قوانين ميكانيكا الكم نفسها تعرقل عملية التصغير. الحل اللي بيتكلم عنه الباحثين دلوقتي مش "نصغّر أكتر"، لكن "نبني لفوق".
+    </p>
+
+    <h2><span class="num">01</span> الفكرة: من الضواحي المترامية للأبراج</h2>
+    <p>
+      البروفيسور Qing Cao، اللي قاد البحث، شبّه الموضوع بمثال بسيط: تخيل خلية ذاكرة SRAM (الموجودة في كل CPU وGPU) بتحتاج حالياً ٦ ترانزستورات على نفس المستوى الأفقي عشان تخزن "بِت" واحد من المعلومات. لو رصينا الترانزستورات دي فوق بعض في طبقات بدل ما تكون مفرودة بجانب بعض، هنحصل على نفس الوظيفة لكن في مساحة أصغر، وكمان التواصل بين الطبقات هيبقى أسرع.
+    </p>
+
+    <div class="pull-quote">
+      "بنستبدل ضاحية متباعدة بناطحة سحاب: نفس الوظيفة، لكن المساحة المستخدمة أصغر بكتير، والتواصل بين الطبقات أسرع وأكفأ."
+      <cite>— Qing Cao، أستاذ هندسة المواد، جامعة إلينوي</cite>
+    </div>
+
+    <h2><span class="num">02</span> ليه التكنولوجيا دي صعبة أصلاً؟</h2>
+    <p>
+      المشكلة الأساسية اللي وقفت قدام فكرة "الرص الحقيقي" (Monolithic 3D) كانت <strong>الحرارة</strong>. تصنيع سيليكون عالي الجودة بيحتاج حرارة لحد ١٠٠٠ درجة مئوية تقريباً. لكن المشكلة إنك لو عندك طبقة ترانزستورات جاهزة وفيها توصيلات معدنية، الحرارة العالية دي هتدمرها وانت بتحاول تبني الطبقة اللي فوقها. الصناعة عموماً بتلتزم بحد أقصى ٤٠٠ درجة مئوية لأي طبقة إضافية — وده مش كفاية لتصنيع سيليكون بلوري عالي الجودة بالطرق التقليدية.
+    </p>
+    <p>
+      محاولات سابقة استخدمت مواد بديلة (سيليكون متعدد التبلور، أكاسيد معدنية، أنابيب نانو كربونية) لكنها كلها كانت بتدي أداء أضعف من السيليكون الأصلي.
+    </p>
+
+    <h2><span class="num">03</span> الحل: أغشية سيليكون بسُمك ١٠ نانومتر</h2>
+    <p>
+      فريق إلينوي طوّر طريقة بتحافظ على جودة السيليكون البلوري الأصلي، لكن من غير ما تحتاج حرارة عالية. الفكرة إنهم بيصنعوا "أغشية" (membranes) سيليكون رفيعة جداً — أقل من ١٠ نانومتر، يعني أرفع بآلاف المرات من الرقاقة (wafer) العادية اللي سمكها ٥٠٠-٧٠٠ ميكرومتر. بعدين بينقلوا الغشية دي فوق الطبقة الجاهزة باستخدام نوع من "اللف" (roll laminator)، وكل ده بيحصل عند حرارة لا تتعدى ٢٠٠ درجة مئوية فقط.
+    </p>
+    <p>
+      ولأن الأغشية رفيعة جداً، فهي مرنة ميكانيكياً وبتتشكل على السطح اللي تحتها من غير فراغات أو عيوب — وده مشكلة كانت بتحصل دايماً لما تحاول تلزّق رقاقتين صلبتين فوق بعض بالطرق التقليدية.
+    </p>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="v">200°C</div><div class="l">أقصى حرارة في عملية الربط</div></div>
+      <div class="stat"><div class="v">98–100%</div><div class="l">نسبة نجاح تصنيع الترانزستورات</div></div>
+      <div class="stat"><div class="v">3×4</div><div class="l">أداء أفضل من المواد البديلة السابقة</div></div>
+    </div>
+
+    <h2><span class="num">04</span> الفرق بين ده وبين تقنيات التكديس الموجودة فعلاً</h2>
+    <p>
+      التقنيات التجارية الحالية زي HBM (الذاكرة عالية النطاق الترددي) وتقنية AMD 3D V-Cache بتستخدم تكديس فعلاً، لكن بطريقة مختلفة: بيصنّعوا كل طبقة لوحدها على رقاقة منفصلة، وبعدين "يلزّقوا" الرقاقتين فوق بعض. المحاذاة بين الطبقات في الطريقة دي خشنة نسبياً، والتوصيلات العمودية (TSVs) كبيرة الحجم ومتباعدة.
+    </p>
+    <p>
+      أما "التكامل أحادي الكتلة" (Monolithic) فبيبني كل طبقة جديدة <strong>مباشرة فوق</strong> اللي قبلها، وده بيدي دقة محاذاة بالنانومتر، وتوصيلات أكتر كثافة بـ١٠ لـ١٠٠ ضعف.
+    </p>
+
+    <div class="compare">
+      <div class="compare-row head">
+        <div class="compare-cell">التكديس التقليدي (Wafer Bonding)</div>
+        <div class="compare-cell">التكامل أحادي الكتلة (Monolithic 3D)</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell"><b>الطريقة</b>تصنيع كل طبقة على رقاقة منفصلة ثم لصقهم فوق بعض</div>
+        <div class="compare-cell"><b>الطريقة</b>كل طبقة تُبنى مباشرة فوق الطبقة السابقة</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell"><b>دقة المحاذاة</b>خشنة نسبياً</div>
+        <div class="compare-cell"><b>دقة المحاذاة</b>على مستوى النانومتر</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell"><b>كثافة التوصيلات</b>محدودة (TSVs كبيرة ومتباعدة)</div>
+        <div class="compare-cell"><b>كثافة التوصيلات</b>أعلى بـ١٠-١٠٠ ضعف</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell"><b>أمثلة تجارية</b>HBM، AMD 3D V-Cache</div>
+        <div class="compare-cell"><b>أمثلة تجارية</b>لسه في مرحلة الانتقال للمصانع الصناعية</div>
+      </div>
+    </div>
+
+    <h2><span class="num">05</span> النتيجة: ٣ طبقات شغالة، وقابلة للتوسع</h2>
+    <p>
+      الفريق صنّع ٣ طبقات مرصوصة، كل طبقة فيها ٦٢٥ ترانزستور، وأثبتوا دوائر منطقية ثلاثية الأبعاد بالكامل، وكمان خلايا ذاكرة SRAM شغالة. الأهم من كده، إن العملية <strong>قابلة للتوسع</strong> — يعني مش محدودة بـ٣ طبقات بس، وحسب كلام Cao، تقدر تكمل ترص طبقات أكتر وهتحافظ على نفس مستوى الأداء والجودة.
+    </p>
+    <p>
+      الفريق دلوقتي بيستعد ينقل التقنية لمصنع أشباه موصلات صناعي حقيقي، وده خطوة مهمة جداً نحو إنتاج شرائح ثلاثية الأبعاد أحادية الكتلة بشكل تجاري. والمشروع نفسه كان بدعم من شركاء صناعيين زي IBM وIntel وTSMC.
+    </p>
+
+    <div class="glossary">
+      <div class="glossary-head">مصطلحات سريعة</div>
+      <div class="gterm">
+        <b>Monolithic 3D Integration</b>
+        <span>بناء طبقات الدوائر فوق بعض مباشرة أثناء التصنيع، بدل تصنيعها منفصلة ولصقها لاحقاً.</span>
+      </div>
+      <div class="gterm">
+        <b>Junctionless Transistor</b>
+        <span>ترانزستور بدون "وصلات" تقليدية، السيليكون فيه مطعّم (doped) بشكل موحّد من قبل التصنيع، وده بيقلل الحاجة لحرارة عالية لاحقاً.</span>
+      </div>
+      <div class="gterm">
+        <b>Thermal Budget</b>
+        <span>أقصى درجة حرارة ممكن تتعرضلها طبقة دوائر متكاملة من غير ما تتلف التوصيلات المعدنية الموجودة فيها بالفعل.</span>
+      </div>
+    </div>
+
+    <h2><span class="num">06</span> ليه ده يهمنا في مجال الـ AI والـ HPC؟</h2>
+    <p>
+      الفايدة الأكبر مش بس "شرائح أصغر" — لكن تقليل المسافة بين الترانزستورات بيقلل المقاومة الطفيلية (parasitic capacitance) وبيزود سرعة نقل البيانات بين أجزاء الشريحة. في تطبيقات الـ AI وأحمال العمل كثيفة البيانات، ده فرق جوهري: نفس الفكرة اللي بتخلي HBM أسرع من DDR العادية، لكن بمستوى أعمق وأقرب لقلب المعالج نفسه.
+    </p>
+
+    <div class="source-box">
+      <div class="label">المصدر الأصلي</div>
+      <div>University of Illinois Grainger College of Engineering — تم النشر عبر ScienceDaily بتاريخ 30 مايو 2026، استناداً لبحث منشور في مجلة <em>Nature</em>.</div>
+      <a href="https://www.sciencedaily.com/releases/2026/05/260530053412.htm" target="_blank" rel="noopener">www.sciencedaily.com/releases/2026/05/260530053412.htm →</a>
+    </div>
+
+  </div>
+
+  <footer>
+    AHW INSIGHTS — ملخصات تقنية مبسّطة بالعربي · ترجمة وتحرير محلي
+  </footer>
+
+</body>
+</html>
